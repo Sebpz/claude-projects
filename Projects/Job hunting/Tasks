@@ -1,0 +1,41 @@
+Task 1: Daily job scan — runs every weekday at 7 AM
+Use the job-scoring-rubric skill.
+
+Search for new job listings posted in the last 24 hours matching my target roles 
+and location preferences from CLAUDE.md. Search across:
+- Indeed (use the Indeed connector)
+- LinkedIn and Seek (use the Apify job scraper)
+- Web search for any major employer career pages I should check
+
+Score each listing using the rubric. Output a markdown shortlist file named 
+shortlist_[YYYY-MM-DD].md to the output folder, ordered HIGH PRIORITY first.
+
+Then use the notion-sync skill to add any HIGH PRIORITY or APPLY SOON roles 
+to my Notion board with Status = "Spotted".
+
+Append the job log table in CLAUDE.md with today's scan summary (date, count found, 
+count shortlisted).
+
+
+Task 2: Weekly tailoring run — runs every Sunday at 9 AM
+Use the cv-tailoring skill and my Google Drive interview prep folder.
+
+1. Read this week's shortlist files from the output folder
+2. For each HIGH PRIORITY role not yet marked as Applied in CLAUDE.md:
+   a. Tailor the CV using the cv-tailoring skill
+   b. Draft a cover letter (3 short paragraphs: why this role, why me, one specific 
+      hook from the company's recent news or product)
+   c. Generate 10 likely interview questions based on the JD and my background, 
+      with suggested STAR answers drawing from my interview prep docs in Drive
+   d. Save all three files to the output folder using the naming convention in the skill
+3. Summarise what was prepared in a single briefing note: weekly_prep_[date].md
+Task 3: Notion board sync check — runs every Monday at 8 AM
+Use the notion-sync skill.
+
+Read the current state of my Notion job board. For any roles where I've manually 
+updated the status (e.g. moved to "Phone screen" or "Interview"), check whether 
+the matching entry in CLAUDE.md's applied log is current. If not, sync it.
+
+Generate a short weekly summary: how many roles at each stage, any that have gone 
+stale (no update in 14+ days), and any I should follow up on. Save as 
+weekly_status_[date].md.
